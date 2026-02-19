@@ -154,6 +154,51 @@
             margin-bottom: 8px;
         }
 
+        .chat-stats {
+            font-size: 9px;
+            color: #666;
+            margin-top: 8px;
+            font-family: 'Space Mono', monospace;
+            opacity: 0.7;
+        }
+
+        .cost-summary {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05));
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .cost-header {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .cost-row strong {
+            color: #4ade80;
+        }
+
+        .cost-note {
+            font-size: 9px;
+            color: #666;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
         .taskbar {
             position: fixed;
             bottom: 0;
@@ -313,16 +358,45 @@
             const body = win.querySelector('.window-body');
             body.innerHTML = '';
             
+            // Calculate totals
+            let totalTokens = 0;
+            let totalCost = 0;
+            
             chatData[name].forEach(chat => {
+                // Estimate tokens: ~4 chars per token
+                const tokens = Math.ceil((chat.user.length + chat.text.length) / 4);
+                // Kimi K2.5 pricing: $0.50/million input, $2.00/million output
+                const cost = chat.user === 'Nico' ? (tokens * 0.0000005) : (tokens * 0.000002);
+                totalTokens += tokens;
+                totalCost += cost;
+                
                 const bubble = document.createElement('div');
                 bubble.className = 'chat-bubble';
                 bubble.innerHTML = `
                     <div class="chat-meta">${chat.meta}</div>
                     <div class="chat-user">${chat.user}</div>
                     <div class="chat-text">${chat.text}</div>
+                    <div class="chat-stats">${tokens.toLocaleString()} tokens · $${cost.toFixed(4)}</div>
                 `;
                 body.appendChild(bubble);
             });
+
+            // Add cost summary at top
+            const summary = document.createElement('div');
+            summary.className = 'cost-summary';
+            summary.innerHTML = `
+                <div class="cost-header">SESSION ACCOUNTING</div>
+                <div class="cost-row">
+                    <span>Total Tokens:</span>
+                    <strong>${totalTokens.toLocaleString()}</strong>
+                </div>
+                <div class="cost-row">
+                    <span>Est. Cost:</span>
+                    <strong>$${totalCost.toFixed(4)}</strong>
+                </div>
+                <div class="cost-note">Based on Kimi K2.5 pricing ($0.50/M input, $2.00/M output)</div>
+            `;
+            body.insertBefore(summary, body.firstChild);
 
             document.body.appendChild(win);
             makeDraggable(win);
