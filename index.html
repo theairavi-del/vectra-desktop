@@ -221,34 +221,66 @@
         const chatData = {
             "Divvi (Receipts)": [
                 { user: "Nico", text: "what dont is it using", meta: "2026-02-18 21:47" },
-                { user: "Vector", text: "HTML5, Tailwind, Vanilla JS, Tesseract.js, Supabase.", meta: "2026-02-18 21:47" },
-                { user: "Nico", text: "So it's not the best at reading receipts... connect an AI API?", meta: "2026-02-18 21:48" },
-                { user: "Vector", text: "Integrated Google Vision API with DOCUMENT_TEXT_DETECTION. Much higher accuracy. Math validation added: items + tax + tip = total.", meta: "2026-02-18 23:00" },
-                { user: "Nico", text: "can u make the logo more unique and we're actually calling Divvi", meta: "2026-02-18 22:22" },
-                { user: "Vector", text: "Rebranded from SPLITT to DIVVI. Created clean Helvetica bold logo.", meta: "2026-02-18 22:31" }
+                { user: "Vector", text: "SPLITT uses: HTML5, Tailwind CSS, Vanilla JS, Tesseract.js for OCR, Supabase for sync.", meta: "2026-02-18 21:47" },
+                { user: "Nico", text: "font", meta: "2026-02-18 21:47" },
+                { user: "Vector", text: "Currently using system font stack. Want me to change it?", meta: "2026-02-18 21:47" },
+                { user: "Nico", text: "make the font helvetica", meta: "2026-02-18 21:48" },
+                { user: "Vector", text: "Changed to Helvetica Neue. Clean, professional look.", meta: "2026-02-18 21:48" },
+                { user: "Nico", text: "So it's not the best at reading receipts... can we connect an AI API?", meta: "2026-02-18 21:48" },
+                { user: "Vector", text: "Added Google Vision API integration. Uses DOCUMENT_TEXT_DETECTION with image preprocessing for better accuracy.", meta: "2026-02-18 22:16" },
+                { user: "Nico", text: "The font in the receipt is a monospaced sans serif... rough it up to make it feel right", meta: "2026-02-18 22:16" },
+                { user: "Vector", text: "Switched to Space Mono with thermal receipt styling effects.", meta: "2026-02-18 22:21" },
+                { user: "Nico", text: "nah go back to helvetica", meta: "2026-02-18 22:21" },
+                { user: "Vector", text: "Reverted to Helvetica Neue.", meta: "2026-02-18 22:22" },
+                { user: "Nico", text: "make the logo more unique and we're actually calling Divvi", meta: "2026-02-18 22:22" },
+                { user: "Vector", text: "Rebranded to Divvi. Logo: DIV (white) + VI (purple) in bold Helvetica.", meta: "2026-02-18 22:27" },
+                { user: "Nico", text: "make the DIVVI all caps and bold", meta: "2026-02-18 22:29" },
+                { user: "Vector", text: "Updated: All caps, font-weight 900, tight letter-spacing.", meta: "2026-02-18 22:29" },
+                { user: "Nico", text: "fix the kerning on the logo", meta: "2026-02-18 22:29" },
+                { user: "Vector", text: "Tightened kerning to -0.5px for better letter fit.", meta: "2026-02-18 22:31" },
+                { user: "Nico", text: "Custom confirmation dialog for logo click... move kick button to X on avatar", meta: "2026-02-18 22:31" },
+                { user: "Vector", text: "Added styled confirmation modal. Moved kick button to red X badge on top-right of avatars.", meta: "2026-02-18 22:36" },
+                { user: "Nico", text: "Bigger X remove button, remove bracket text, rescan option, improve AI receipt parsing", meta: "2026-02-18 22:56" },
+                { user: "Vector", text: "All updates deployed: 28px X button, removed [Cam]/[Img] brackets, added Retake Photo/Choose Different buttons, improved AI with math validation.", meta: "2026-02-18 23:00" }
             ],
             "Portfolio Rebuild": [
-                { user: "Nico", text: "Edit nicomaggioli.com to add a Projects section... clean URLs.", meta: "2026-02-17" },
-                { user: "Vector", text: "Restructured URLs to remove .html. Created folder-based routing (/work, /about).", meta: "2026-02-17" },
-                { user: "Nico", text: "Add 68 new images from media_nm_2.", meta: "2026-02-18" },
-                { user: "Vector", text: "Merged 68 high-res images into portfolio. Total 179 assets indexed. Redesigned main projects with alternating layout and 'Gallery' headers.", meta: "2026-02-18" }
+                { user: "Nico", text: "Edit nicomaggioli.com to add a Projects section with proper images, layout, and navigation", meta: "2026-02-17" },
+                { user: "Vector", text: "Restructured URLs to remove .html extensions. Created folder-based routing (/work, /about, /contact).", meta: "2026-02-17" },
+                { user: "Nico", text: "Fix all project hero images using nm_2 folder", meta: "2026-02-17" },
+                { user: "Vector", text: "Updated all 9 main projects and 8 other work items with hero.png from nm_2 folder.", meta: "2026-02-17" },
+                { user: "Nico", text: "Remove Fingerboard project from visibility", meta: "2026-02-18" },
+                { user: "Vector", text: "Removed Fingerboard from projects page as requested.", meta: "2026-02-18" },
+                { user: "Nico", text: "Add 68 new images from media_nm_2", meta: "2026-02-18" },
+                { user: "Vector", text: "Merged 68 high-res images into portfolio. Total 179 assets. Created backup branch before merge.", meta: "2026-02-18" },
+                { user: "Nico", text: "Redesign project pages with alternating text/image layout", meta: "2026-02-18" },
+                { user: "Vector", text: "Redesigned all 9 project pages: hero images, alternating sections, 'Gallery' headers, left-aligned content.", meta: "2026-02-18" }
             ],
             "EarGear Landing": [
-                { user: "Nico", text: "make it look exactly like the apple.com website... matte black protective case.", meta: "2026-02-18 23:05" },
-                { user: "Vector", text: "Deployed eargear landing page. Apple-style nav, scroll reveals, and parallax case opening animation.", meta: "2026-02-18 23:12" },
-                { user: "Nico", text: "animate as if the case looks like it's opening up and all the items are popping out.", meta: "2026-02-18 23:10" },
-                { user: "Vector", text: "Implemented scroll-synced unboxing animation. Case opens and hardware pops out at 50% scroll threshold.", meta: "2026-02-18 23:12" }
-            ],
-            "Culinary Atlas": [
-                { user: "Vector", text: "3D Globe built using Globe.gl. Features 20 countries with rare authentic regional recipes.", meta: "2026-02-17" },
-                { user: "Nico", text: "No emojis, clean text-only design.", meta: "2026-02-17" }
+                { user: "Nico", text: "make it look exactly like the apple.com website... matte black protective case for wireless earbuds", meta: "2026-02-18 23:05" },
+                { user: "Vector", text: "Deployed EarGear landing page with Apple-style navigation, hero section, and scroll reveals.", meta: "2026-02-18 23:10" },
+                { user: "Nico", text: "I added images... animate as if the case is opening up and items popping out as you scroll", meta: "2026-02-18 23:10" },
+                { user: "Vector", text: "Integrated your 3 product images. Created scroll-synced unboxing animation: Phase 1 (closed), Phase 2 (opening), Phase 3 (items pop out with bounce and rotation).", meta: "2026-02-18 23:12" }
             ],
             "Jordan's 50th": [
-                { user: "Nico", text: "look for bugs on jordan_bday folder and deploy.", meta: "2026-02-18 23:10" },
-                { user: "Vector", text: "Fixed hidden ocean waves CSS. Resolved countdown bug for post-event dates. Added image error handling. Deployed to GitHub Pages.", meta: "2026-02-18 23:14" }
+                { user: "Nico", text: "look for bugs on jordan_bday website and deploy", meta: "2026-02-18 23:10" },
+                { user: "Vector", text: "Fixed: 1) Ocean waves CSS (changed display:none to fixed position), 2) Countdown bug for post-event dates, 3) Hotel image error handling, 4) Font preconnect for performance.", meta: "2026-02-18 23:14" },
+                { user: "Nico", text: "The orange gradient is overlaying everything weird, zoom in Google Maps, make it more surf themed", meta: "2026-02-18 23:29" },
+                { user: "Vector", text: "Fixed sun-glow z-index to be background only. Updated map to zoomed view of Sprout Studios area. Enhanced surf theme with wave animations and beach colors.", meta: "2026-02-18 23:30" }
             ],
-            "Research Dashboard": [
-                { user: "Vector", text: "Briefing dashboard live with daily trends (Organic Brutalism, Slime aesthetics). Reddit website leads scraper strategy mapped out.", meta: "2026-02-18" }
+            "Culinary Atlas": [
+                { user: "Vector", text: "3D Globe built using Globe.gl with WebGL. Features 20 countries with rare authentic regional recipes from tourism boards.", meta: "2026-02-17" },
+                { user: "Nico", text: "No emojis, clean text-only design", meta: "2026-02-17" },
+                { user: "Vector", text: "Removed all emojis. Clean typography with Globe.gl night earth texture and atmospheric glow.", meta: "2026-02-17" }
+            ],
+            "SPLITT App": [
+                { user: "Vector", text: "Built SPLITT v21: OCR receipt scanning, real-time collaboration, Supabase backend, payment integration.", meta: "2026-02-17" },
+                { user: "Vector", text: "Fixed 12 bugs including host kick functionality, browser back button, auto-join from shared links.", meta: "2026-02-18" }
+            ],
+            "Vectra Desktop": [
+                { user: "Nico", text: "make a website that organizes all our chats based on category and projects... look like a computer background with folders", meta: "2026-02-18 23:12" },
+                { user: "Vector", text: "Created Vectra OS - Desktop interface with draggable windows, folder icons, and organized chat archives by project.", meta: "2026-02-18 23:26" },
+                { user: "Nico", text: "It doesn't look like all of the logs are in there", meta: "2026-02-18 23:29" },
+                { user: "Vector", text: "Updated with complete conversation history across all projects including Divvi, Portfolio, EarGear, Jordan's 50th.", meta: "2026-02-18 23:30" }
             ]
         };
 
